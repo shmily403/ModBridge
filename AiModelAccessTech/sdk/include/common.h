@@ -1,0 +1,67 @@
+#pragma once
+
+#include <string>
+#include <ctime>
+#include <vector>
+
+namespace ai_chat_sdk
+{
+    // 消息结构
+    struct Message
+    {
+        std::string _messageId; // 消息ID
+        std::string _role;      // 角色
+        std::string _content;   // 消息内容
+        std::time_t _timestamp; // 消息的时间戳
+
+        Message(std::string &role, std::string &content)
+            : _role(role), _content(content)
+        {
+        }
+    };
+
+    // 模型的公共配置信息
+    struct Config
+    {
+        std::string _modelName;    // 模型名称
+        double _temperature = 0.7; // 温度参数, 介于0-2之间, 越大回答越随机
+        int _maxToken = 2048;      // 最大生成token数
+    };
+
+    // 通过API方式接入云端模型
+    struct APIConfig : Config
+    {
+        std::string _apiKey; // api密钥
+    };
+
+    // 通过Ollama接入本地模型
+
+    // LLM信息
+    struct ModelInfo
+    {
+        std::string _modelName;    // 模型名称
+        std::string _modelDesc;    // 模型描述信息
+        std::string _provider;     // 模型提供者
+        std::string _endpoint;     // 模型API endpoint  base url
+        bool _isAvailable = false; // 模型是否可用
+
+        ModelInfo(const std::string &modelName = "", const std::string modelDesc = "", const std::string provider = "", const std::string endpoint = "")
+            : _modelName(modelName), _modelDesc(modelDesc), _provider(provider), _endpoint(endpoint)
+        {
+        }
+    };
+
+    struct Session
+    {
+        std::string _sessionId;        // 会话ID
+        std::string _modelName;        // 会话使用的模型名称
+        std::vector<Message> _message; // 会话中的信息列表
+        std::time_t _createAt;         // 会话创建时间戳
+        std::time_t _updateAt;         // 会话修改时间戳
+
+        Session(const std::string &modelName = "")
+            : _modelName(modelName)
+        {
+        }
+    };
+}
