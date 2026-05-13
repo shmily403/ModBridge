@@ -31,7 +31,7 @@ namespace MyLogModule
                         _logger = spdlog::stdout_color_mt(loggerName);
                     else
                         // 创建一个文件输出的日志器, 日志会被写入到指定的文件中
-                        _logger = spdlog::basic_logger_mt<spdlog::async_logger>(loggerName, loggerFile);
+                        _logger = spdlog::basic_logger_mt<spdlog::async_factory>(loggerName, loggerFile);
                 }
             }
             // 格式设置

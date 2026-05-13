@@ -21,34 +21,29 @@ namespace MyLogModule
         static std::mutex _mutex;
     };
     
+    /* spdlog 使用 {fmt}，占位符须为 {}，勿使用 printf 的 %s/%d */
     #define TRACE(format, ...) \
         MyLogModule::Logger::getLogger()->debug( \
-            std::string("[{:>10s}:{:<4d}]") + format, \
-            __FILE__, __LINE__, ##__VA_ARGS__ \
+            "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define DBG(format, ...) \
         MyLogModule::Logger::getLogger()->debug( \
-            std::string("[{:>10s}:{:<4d}]") + format, \
-            __FILE__, __LINE__, ##__VA_ARGS__ \
+            "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define INF(format, ...) \
         MyLogModule::Logger::getLogger()->debug( \
-            std::string("[{:>10s}:{:<4d}]") + format, \
-            __FILE__, __LINE__, ##__VA_ARGS__ \
+            "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define WRN(format, ...) \
         MyLogModule::Logger::getLogger()->debug( \
-            std::string("[{:>10s}:{:<4d}]") + format, \
-            __FILE__, __LINE__, ##__VA_ARGS__ \
+            "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define ERR(format, ...) \
         MyLogModule::Logger::getLogger()->debug( \
-            std::string("[{:>10s}:{:<4d}]") + format, \
-            __FILE__, __LINE__, ##__VA_ARGS__ \
+            "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define CRIT(format, ...) \
         MyLogModule::Logger::getLogger()->debug( \
-            std::string("[{:>10s}:{:<4d}]") + format, \
-            __FILE__, __LINE__, ##__VA_ARGS__ \
+            "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
 }

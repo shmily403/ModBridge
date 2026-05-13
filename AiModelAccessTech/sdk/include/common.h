@@ -14,7 +14,7 @@ namespace ai_chat_sdk
         std::string _content;   // 消息内容
         std::time_t _timestamp; // 消息的时间戳
 
-        Message(std::string &role, std::string &content)
+        Message(const std::string &role, const std::string &content)
             : _role(role), _content(content)
         {
         }
