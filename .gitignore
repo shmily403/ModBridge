@@ -16,3 +16,34 @@ bin-release/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
+
+# --- C/C++ & CMake 构建产物 ---
+build/
+**/build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CMakeUserPresets.json
+**/Makefile
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+a.out
+
+# --- 运行 / 调试残留 ---
+*.log
+logs/
+/console
+core
+core.*
+
+# --- 编辑器 / IDE ---
+.vscode/
+.idea/
+.cache/
+*.swp
+compile_commands.json
