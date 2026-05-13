@@ -1,0 +1,47 @@
+#include <gtest/gtest.h>
+#include <spdlog/common.h>
+#include <cstdlib>
+#include "../sdk/include/DeepSeekProvider.h"
+#include "../sdk/include/util/mylog.h"
+
+TEST(DeepSeekProvider, TestLLM)
+{
+    auto provider = std::make_shared<ai_chat_sdk::DeepSeekProvider>();
+    ASSERT_TRUE(provider != nullptr);
+
+    const char *apiKeyEnv = std::getenv("deepseek_apikey");
+    ASSERT_NE(apiKeyEnv, nullptr) << "请先设置环境变量 deepseek_apikey";
+
+    std::map<std::string, std::string> modelParam;
+    // 与 DeepSeekProvider::initModel 中的键名一致
+    modelParam["apiKey"] = apiKeyEnv;
+    modelParam["endpoint"] = "https://api.deepseek.com";
+
+    ASSERT_TRUE(provider->initModel(modelParam));
+    ASSERT_TRUE(provider->isAvailable());
+
+    std::map<std::string, std::string> requestParam = 
+    {
+        {"temperature", "0.7"},
+        {"max_tokens", "2048"},
+    };
+    std::vector<ai_chat_sdk::Message> messages;
+    messages.push_back({"user", "你好, 你是谁?"});
+
+    // 调用sendMessage
+    std::string response = provider->sendMessage(messages, requestParam);
+    std::cout << "\n--- 模型回复 ---\n"
+              << response << "\n----------------\n"
+              << std::flush;
+    ASSERT_TRUE(response.size() > 0);
+}
+
+int main(int argc, char **argv)
+{
+    // 初始化spdlog日志库
+    MyLogModule::Logger::initLogger("testLLM", "stdout", spdlog::level::debug);
+    // 初始化gtest
+    testing::InitGoogleTest(&argc, argv);
+    // 运行所有测试用例
+    return RUN_ALL_TESTS();
+}
