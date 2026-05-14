@@ -25,7 +25,7 @@ namespace ai_chat_sdk
     {
         std::string _modelName;    // 模型名称
         double _temperature = 0.7; // 温度参数, 介于0-2之间, 越大回答越随机
-        int _maxToken = 2048;      // 最大生成token数
+        int _max_tokens = 2048;      // 最大生成token数
     };
 
     // 通过API方式接入云端模型

@@ -28,12 +28,22 @@ TEST(DeepSeekProvider, TestLLM)
     std::vector<ai_chat_sdk::Message> messages;
     messages.push_back({"user", "你好, 你是谁?"});
 
-    // 调用sendMessage
-    std::string response = provider->sendMessage(messages, requestParam);
-    std::cout << "\n--- 模型回复 ---\n"
-              << response << "\n----------------\n"
-              << std::flush;
-    ASSERT_TRUE(response.size() > 0);
+    // // 调用sendMessage
+    // std::string response = provider->sendMessage(messages, requestParam);
+    // std::cout << "\n--- 模型回复 ---\n"
+    //           << response << "\n----------------\n"
+    //           << std::flush;
+
+    auto writeChunk = [&](const std::string &chunk, bool isLast) {
+        INF("chunk: {}", chunk);
+        if(isLast)
+        {
+            INF("[DONE]");
+        }
+    };
+    std::string fullData = provider->sendMessageStream(messages, requestParam, writeChunk);
+    ASSERT_TRUE(fullData.size() > 0);
+    INF("fullData: {}", fullData);
 }
 
 int main(int argc, char **argv)
