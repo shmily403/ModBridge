@@ -101,7 +101,7 @@ namespace ai_chat_sdk
             {"Content-Type", "application/json"},
         });
         client.set_connection_timeout(30);
-        client.set_read_timeout(30);
+        client.set_read_timeout(60);
 
         // 发送请求
         auto response = client.Post("/v1/chat/completions", requestBodyStr, "application/json");

@@ -1,21 +1,64 @@
 #include <gtest/gtest.h>
 #include <spdlog/common.h>
 #include <cstdlib>
-#include "../sdk/include/DeepSeekProvider.h"
+// #include "../sdk/include/DeepSeekProvider.h"
+#include "../sdk/include/ChatGPTProvider.h"
 #include "../sdk/include/util/mylog.h"
 
-TEST(DeepSeekProvider, TestLLM)
+// TEST(DeepSeekProvider, TestLLM)
+// {
+//     auto provider = std::make_shared<ai_chat_sdk::DeepSeekProvider>();
+//     ASSERT_TRUE(provider != nullptr);
+
+//     const char *apiKeyEnv = std::getenv("deepseek_apikey");
+//     ASSERT_NE(apiKeyEnv, nullptr) << "请先设置环境变量 deepseek_apikey";
+
+//     std::map<std::string, std::string> modelParam;
+//     // 与 DeepSeekProvider::initModel 中的键名一致
+//     modelParam["apiKey"] = apiKeyEnv;
+//     modelParam["endpoint"] = "https://api.deepseek.com";
+
+//     ASSERT_TRUE(provider->initModel(modelParam));
+//     ASSERT_TRUE(provider->isAvailable());
+
+//     std::map<std::string, std::string> requestParam = 
+//     {
+//         {"temperature", "0.7"},
+//         {"max_tokens", "2048"},
+//     };
+//     std::vector<ai_chat_sdk::Message> messages;
+//     messages.push_back({"user", "你好, 你是谁?"});
+
+//     // // 调用sendMessage
+//     // std::string response = provider->sendMessage(messages, requestParam);
+//     // std::cout << "\n--- 模型回复 ---\n"
+//     //           << response << "\n----------------\n"
+//     //           << std::flush;
+
+//     auto writeChunk = [&](const std::string &chunk, bool isLast) {
+//         INF("chunk: {}", chunk);
+//         if(isLast)
+//         {
+//             INF("[DONE]");
+//         }
+//     };
+//     std::string fullData = provider->sendMessageStream(messages, requestParam, writeChunk);
+//     ASSERT_TRUE(fullData.size() > 0);
+//     INF("fullData: {}", fullData);
+// }
+
+TEST(ChatGPTProvider, TestLLM)
 {
-    auto provider = std::make_shared<ai_chat_sdk::DeepSeekProvider>();
+    auto provider = std::make_shared<ai_chat_sdk::ChatGPTProvider>();
     ASSERT_TRUE(provider != nullptr);
 
-    const char *apiKeyEnv = std::getenv("deepseek_apikey");
-    ASSERT_NE(apiKeyEnv, nullptr) << "请先设置环境变量 deepseek_apikey";
+    const char *apiKeyEnv = std::getenv("chatgpt_apikey");
+    ASSERT_NE(apiKeyEnv, nullptr) << "请先设置环境变量 chatgpt_apikey";
 
     std::map<std::string, std::string> modelParam;
     // 与 DeepSeekProvider::initModel 中的键名一致
     modelParam["apiKey"] = apiKeyEnv;
-    modelParam["endpoint"] = "https://api.deepseek.com";
+    modelParam["endpoint"] = "https://api.openai.com";
 
     ASSERT_TRUE(provider->initModel(modelParam));
     ASSERT_TRUE(provider->isAvailable());
@@ -23,27 +66,17 @@ TEST(DeepSeekProvider, TestLLM)
     std::map<std::string, std::string> requestParam = 
     {
         {"temperature", "0.7"},
-        {"max_tokens", "2048"},
+        {"max_output_tokens", "2048"},
     };
     std::vector<ai_chat_sdk::Message> messages;
     messages.push_back({"user", "你好, 你是谁?"});
 
-    // // 调用sendMessage
-    // std::string response = provider->sendMessage(messages, requestParam);
-    // std::cout << "\n--- 模型回复 ---\n"
-    //           << response << "\n----------------\n"
-    //           << std::flush;
-
-    auto writeChunk = [&](const std::string &chunk, bool isLast) {
-        INF("chunk: {}", chunk);
-        if(isLast)
-        {
-            INF("[DONE]");
-        }
-    };
-    std::string fullData = provider->sendMessageStream(messages, requestParam, writeChunk);
-    ASSERT_TRUE(fullData.size() > 0);
-    INF("fullData: {}", fullData);
+    // 调用sendMessage
+    std::string response = provider->sendMessage(messages, requestParam);
+    ASSERT_TRUE(response.size() > 0);
+    std::cout << "\n--- 模型回复 ---\n"
+              << response << "\n----------------\n"
+              << std::flush;
 }
 
 int main(int argc, char **argv)

@@ -6,13 +6,13 @@
 
 ## 一、概览
 
-| 维度       | 内容                                                                                                       |
-| ---------- | ---------------------------------------------------------------------------------------------------------- |
-| 主要目标   | 实现 `DeepSeekProvider::sendMessageStream`，支持 SSE 流式增量回调                                          |
-| 涉及模块   | `sdk/include`、`sdk/src`、`test/`、`docs/`                                                                 |
-| 第三方依赖 | `jsoncpp`、`spdlog`（+`fmt`）、`cpp-httplib`、`OpenSSL`、`gtest`                                           |
-| 构建方式   | CMake 3.10+，C++17                                                                                         |
-| 运行入口   | `AiModelAccessTech/test/build/testLLM`，依赖环境变量 `deepseek_apikey`                                     |
+| 维度       | 内容                                                         |
+| ---------- | ------------------------------------------------------------ |
+| 主要目标   | 实现 `DeepSeekProvider::sendMessageStream`，支持 SSE 流式增量回调 |
+| 涉及模块   | `sdk/include`、`sdk/src`、`test/`、`docs/`                   |
+| 第三方依赖 | `jsoncpp`、`spdlog`（+`fmt`）、`cpp-httplib`、`OpenSSL`、`gtest` |
+| 构建方式   | CMake 3.10+，C++17                                           |
+| 运行入口   | `AiModelAccessTech/test/build/testLLM`，依赖环境变量 `deepseek_apikey` |
 
 ---
 
@@ -22,11 +22,11 @@
 
 ### 1. 三者的角色
 
-| 名称 | 定义方 | 由谁调用 | 何时被触发 | 主要职责 |
-|---|---|---|---|---|
-| `callback` | `sendMessageStream` 的调用者（外部用户）传入 | 本 SDK 自己调用 | 解析出一段增量内容 / 流结束时 | 把"已经解析好的模型增量文本"交给上层（如 UI、业务） |
-| `request.response_handler` | 本 SDK 内部，在发请求前设置到 `httplib::Request` 上 | cpp-httplib 调用 | 收到 HTTP 响应头之后、读 body 之前一次 | 看 HTTP 状态码合不合法，决定要不要继续读 body |
-| `request.content_receiver` | 本 SDK 内部，在发请求前设置到 `httplib::Request` 上 | cpp-httplib 调用 | 每收到一段响应体字节就调一次（多次） | 边收边处理 SSE 字节流，解析后通过 `callback` 转交 |
+| 名称                       | 定义方                                              | 由谁调用         | 何时被触发                             | 主要职责                                            |
+| -------------------------- | --------------------------------------------------- | ---------------- | -------------------------------------- | --------------------------------------------------- |
+| `callback`                 | `sendMessageStream` 的调用者（外部用户）传入        | 本 SDK 自己调用  | 解析出一段增量内容 / 流结束时          | 把"已经解析好的模型增量文本"交给上层（如 UI、业务） |
+| `request.response_handler` | 本 SDK 内部，在发请求前设置到 `httplib::Request` 上 | cpp-httplib 调用 | 收到 HTTP 响应头之后、读 body 之前一次 | 看 HTTP 状态码合不合法，决定要不要继续读 body       |
+| `request.content_receiver` | 本 SDK 内部，在发请求前设置到 `httplib::Request` 上 | cpp-httplib 调用 | 每收到一段响应体字节就调一次（多次）   | 边收边处理 SSE 字节流，解析后通过 `callback` 转交   |
 
 ### 2. 调用时序
 
