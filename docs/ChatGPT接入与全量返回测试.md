@@ -6,14 +6,14 @@
 
 主要涉及文件：
 
-| 文件 | 说明 |
-| --- | --- |
-| `AiModelAccessTech/sdk/include/ChatGPTProvider.h` | 新增 ChatGPT provider 类声明，继承通用 LLM provider 接口 |
-| `AiModelAccessTech/sdk/src/ChatGPTProvider.cpp` | 新增模型初始化、可用性检查、模型信息、非流式消息发送逻辑 |
-| `AiModelAccessTech/test/testLLM.cpp` | 将测试入口切换为 `ChatGPTProvider`，读取 `chatgpt_apikey` 环境变量 |
-| `AiModelAccessTech/test/CMakeLists.txt` | 将 `ChatGPTProvider.cpp` 加入 `testLLM` 构建目标 |
-| `AiModelAccessTech/sdk/include/LLMProvider.h` | 增加 `#pragma once`，避免头文件重复包含 |
-| `AiModelAccessTech/sdk/src/DeepSeekProvider.cpp` | 将读超时时间从 30 秒调整为 60 秒 |
+| 文件                                              | 说明                                                         |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| `AiModelAccessTech/sdk/include/ChatGPTProvider.h` | 新增 ChatGPT provider 类声明，继承通用 LLM provider 接口     |
+| `AiModelAccessTech/sdk/src/ChatGPTProvider.cpp`   | 新增模型初始化、可用性检查、模型信息、非流式消息发送逻辑     |
+| `AiModelAccessTech/test/testLLM.cpp`              | 将测试入口切换为 `ChatGPTProvider`，读取 `chatgpt_apikey` 环境变量 |
+| `AiModelAccessTech/test/CMakeLists.txt`           | 将 `ChatGPTProvider.cpp` 加入 `testLLM` 构建目标             |
+| `AiModelAccessTech/sdk/include/LLMProvider.h`     | 增加 `#pragma once`，避免头文件重复包含                      |
+| `AiModelAccessTech/sdk/src/DeepSeekProvider.cpp`  | 将读超时时间从 30 秒调整为 60 秒                             |
 
 ## 二、新增功能
 
@@ -65,7 +65,7 @@ export chatgpt_apikey="你的 OpenAI API Key"
 当前云服务器不能直接使用本机 Windows 上的代理，因此使用 SSH 反向隧道把云服务器的本地端口转发到 Windows 代理：
 
 ```powershell
-ssh -N -R 7897:127.0.0.1:7897 hzy@云服务器公网IP
+ssh -N -R 7897:127.0.0.1:7897 用户名@云服务器公网IP
 ```
 
 转发成功后，云服务器上的程序访问：
@@ -86,17 +86,7 @@ client.set_proxy("127.0.0.1", 7897);
 
 ## 四、踩过的坑
 
-### 1. 环境变量只在当前 shell 生效
-
-最初 `testLLM` 报错：
-
-```text
-请先设置环境变量 chatgpt_apikey
-```
-
-原因是测试进程所在 shell 没有拿到 `chatgpt_apikey`。需要在运行 `testLLM` 的同一个终端里执行 `export chatgpt_apikey=...`，或者把变量写入 shell 启动配置。
-
-### 2. 云服务器访问不到 Windows 本地代理
+### 1. 云服务器访问不到 Windows 本地代理
 
 代码中设置了 `127.0.0.1:7897` 代理，但在云服务器视角下，`127.0.0.1` 是云服务器自己，不是连接它的 Windows 设备。
 
@@ -108,7 +98,7 @@ sendMessage failed, response is null
 
 本质是 HTTP 请求连接代理失败。通过 SSH 反向隧道后，云服务器本机才有可用的 `127.0.0.1:7897`。
 
-### 3. Content-Type 不能重复设置
+### 2. Content-Type 不能重复设置
 
 `cpp-httplib` 的：
 
@@ -124,7 +114,7 @@ Unsupported content type: 'application/json, application/json'
 
 修复方式是 headers 里只保留 `Authorization`，让 `Post` 的 `content_type` 参数负责设置 `Content-Type`。
 
-### 4. Responses API 返回体结构需要按数组解析
+### 3. Responses API 返回体结构需要按数组解析
 
 Responses API 的文本内容在：
 
@@ -133,16 +123,3 @@ output[0].content[0].text
 ```
 
 因此检查 `text` 字段时需要访问 `content[0]`，不能在 `content` 数组本身上调用 `isMember("text")`。
-
-### 5. 不要在日志中输出完整 API Key
-
-调试阶段曾输出过完整 API Key。现在初始化日志只保留 endpoint，避免凭据泄漏。
-
-如果完整 key 已经出现在终端、日志或提交历史中，建议在 OpenAI 控制台重新生成 API Key。
-
-## 五、后续优化建议
-
-- 将代理配置改为环境变量，例如 `CHATGPT_PROXY_HOST`、`CHATGPT_PROXY_PORT`。
-- 为 `ChatGPTProvider::sendMessageStream` 补齐 OpenAI 流式输出支持。
-- 将 `testLLM` 拆成 DeepSeek 和 ChatGPT 两个独立测试，避免频繁注释切换测试目标。
-- 在 HTTP 请求失败时打印 `httplib` 的错误类型，方便区分连接失败、TLS 失败、超时和代理失败。
