@@ -27,7 +27,7 @@ namespace ai_chat_sdk
         _endpoint = endpoint_iter->second;
 
         _isAvailable = true;
-        INF("DeepSeekProvider initModel success, apiKey: {}, endpoint: {}", _apiKey, _endpoint);
+        INF("DeepSeekProvider initModel success, endpoint: {}", _endpoint);
         return true;
     }
 

@@ -15,7 +15,7 @@ namespace ai_chat_sdk
         std::time_t _timestamp; // 消息的时间戳
 
         Message(const std::string &role, const std::string &content)
-            : _role(role), _content(content)
+            : _role(role), _content(content), _timestamp(std::time(nullptr))
         {
         }
     };
@@ -45,7 +45,7 @@ namespace ai_chat_sdk
         std::string _endpoint;     // 模型API endpoint  base url
         bool _isAvailable = false; // 模型是否可用
 
-        ModelInfo(const std::string &modelName = "", const std::string modelDesc = "", const std::string provider = "", const std::string endpoint = "")
+        ModelInfo(const std::string &modelName = "", const std::string &modelDesc = "", const std::string &provider = "", const std::string &endpoint = "")
             : _modelName(modelName), _modelDesc(modelDesc), _provider(provider), _endpoint(endpoint)
         {
         }

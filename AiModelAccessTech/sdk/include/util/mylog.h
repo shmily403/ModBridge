@@ -31,19 +31,19 @@ namespace MyLogModule
             "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define INF(format, ...) \
-        MyLogModule::Logger::getLogger()->debug( \
+        MyLogModule::Logger::getLogger()->info( \
             "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define WRN(format, ...) \
-        MyLogModule::Logger::getLogger()->debug( \
+        MyLogModule::Logger::getLogger()->warn( \
             "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define ERR(format, ...) \
-        MyLogModule::Logger::getLogger()->debug( \
+        MyLogModule::Logger::getLogger()->error( \
             "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
     #define CRIT(format, ...) \
-        MyLogModule::Logger::getLogger()->debug( \
+        MyLogModule::Logger::getLogger()->critical( \
             "[{:>10s}:{:<4d}] " format, __FILE__, __LINE__, ##__VA_ARGS__ \
         )
 }

@@ -12,6 +12,8 @@ namespace ai_chat_sdk
     class LLMProvider
     {
     public:
+        virtual ~LLMProvider() = default;
+
         // 初始化模型
         virtual bool initModel(const std::map<std::string, std::string> &modelConfig) = 0;
         // 获取模型名称
