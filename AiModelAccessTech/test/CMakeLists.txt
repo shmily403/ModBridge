@@ -17,7 +17,8 @@ add_executable(testLLM testLLM.cpp
 ../sdk/src/DeepSeekProvider.cpp
 ../sdk/src/ChatGPTProvider.cpp
 ../sdk/src/GeminiProvider.cpp
-../sdk/src/OllamaLLMProvider.cpp)
+../sdk/src/OllamaLLMProvider.cpp
+../sdk/src/LLMManager.cpp)
 
 # 可执行文件输出到当前构建目录（例如 test/build/testLLM）
 set_target_properties(testLLM PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
