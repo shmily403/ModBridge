@@ -55,12 +55,12 @@ namespace ai_chat_sdk
     {
         std::string _sessionId;        // 会话ID
         std::string _modelName;        // 会话使用的模型名称
-        std::vector<Message> _message; // 会话中的信息列表
+        std::vector<Message> _messages; // 会话中的信息列表
         std::time_t _createAt;         // 会话创建时间戳
         std::time_t _updateAt;         // 会话修改时间戳
 
         Session(const std::string &modelName = "")
-            : _modelName(modelName)
+            : _modelName(modelName), _createAt(std::time(nullptr)), _updateAt(_createAt)
         {
         }
     };
