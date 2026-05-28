@@ -26,15 +26,23 @@ namespace ai_chat_sdk
         std::string _modelName;    // 模型名称
         double _temperature = 0.7; // 温度参数, 介于0-2之间, 越大回答越随机
         int _max_tokens = 2048;      // 最大生成token数
+
+        virtual ~Config() = default;  // 添加虚函数主要是为了实现一个多态, 保证 dynamic_cast 类型转换安全
     };
 
     // 通过API方式接入云端模型
     struct APIConfig : Config
     {
         std::string _apiKey; // api密钥
+        std::string _endpoint; // 模型API endpoint
     };
 
     // 通过Ollama接入本地模型
+    struct OllamaConfig : Config
+    {
+        std::string _modelDesc;
+        std::string _endpoint;
+    };
 
     // LLM信息
     struct ModelInfo
@@ -47,8 +55,7 @@ namespace ai_chat_sdk
 
         ModelInfo(const std::string &modelName = "", const std::string &modelDesc = "", const std::string &provider = "", const std::string &endpoint = "")
             : _modelName(modelName), _modelDesc(modelDesc), _provider(provider), _endpoint(endpoint)
-        {
-        }
+        {}
     };
 
     struct Session
@@ -61,7 +68,6 @@ namespace ai_chat_sdk
 
         Session(const std::string &modelName = "")
             : _modelName(modelName), _createAt(std::time(nullptr)), _updateAt(_createAt)
-        {
-        }
+        {}
     };
 }

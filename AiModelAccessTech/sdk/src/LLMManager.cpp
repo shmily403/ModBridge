@@ -55,7 +55,7 @@ namespace ai_chat_sdk
         auto it = _modelInfos.find(modelName);
         if(it == _modelInfos.end())
         {
-            ERR("isModelAvailable failed, modelName: {} not found", modelName);
+            DBG("modelName: {} not found", modelName);
             return false;
         }
         return it->second._isAvailable;
