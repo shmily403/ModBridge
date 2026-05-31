@@ -5,8 +5,8 @@
 // #include "../sdk/include/DeepSeekProvider.h"
 // #include "../sdk/include/ChatGPTProvider.h"
 // #include "../sdk/include/GeminiProvider.h"
-#include "../sdk/include/OllamaLLMProvider.h"
-#include "../sdk/include/LLMManager.h"
+// #include "../sdk/include/OllamaLLMProvider.h"
+// #include "../sdk/include/LLMManager.h"
 #include "../sdk/include/util/mylog.h"
 #include "../sdk/include/ChatSDK.h"
 
@@ -228,10 +228,10 @@ TEST(ChatSDKTest, sendMessage)
     ASSERT_TRUE(chatSDK != nullptr);
     
     // 配置支持的模型参数
-    // deepseek-chat
+    // deepseek-v4-pro
     auto deepseekConfig = std::make_shared<ai_chat_sdk::APIConfig>();
     ASSERT_TRUE(deepseekConfig != nullptr);
-    deepseekConfig->_modelName = "deepseek-chat";
+    deepseekConfig->_modelName = "deepseek-v4-pro";
     deepseekConfig->_apiKey = std::getenv("deepseek_apikey");
     ASSERT_FALSE(deepseekConfig->_apiKey.empty());
     deepseekConfig->_endpoint = "https://api.deepseek.com";

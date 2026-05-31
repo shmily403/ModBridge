@@ -12,7 +12,7 @@ namespace ai_chat_sdk
     {
         bool isSupportedAPIModel(const std::string &modelName)
         {
-            return modelName == "deepseek-chat"
+            return modelName == "deepseek-v4-pro"
                 || modelName == "gpt-4o-mini"
                 || modelName == "gemini-2.5-flash";
         }
@@ -197,11 +197,11 @@ namespace ai_chat_sdk
     void ChatSDK::registerAllProviders(const std::vector<std::shared_ptr<Config>> &configs)
     {
         // 1. deepseek
-        if(!_llmManager.isModelAvailable("deepseek-chat"))
+        if(!_llmManager.isModelAvailable("deepseek-v4-pro"))
         {
             auto deepseekProvider = std::make_unique<DeepSeekProvider>();
-            _llmManager.registerProvider("deepseek-chat",std::move(deepseekProvider));
-            INF("register deepseek-chat provider success");
+            _llmManager.registerProvider("deepseek-v4-pro",std::move(deepseekProvider));
+            INF("register deepseek-v4-pro provider success");
         }
 
         // 2. chargpt

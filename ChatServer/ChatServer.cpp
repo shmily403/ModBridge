@@ -23,9 +23,9 @@ namespace ai_chat_server
         : _config(config)
         , _isRunning(false)
     {
-        // deepseek-chat
+        // deepseek-v4-pro
         auto deepseekConfig = std::make_shared<ai_chat_sdk::APIConfig>();
-        deepseekConfig->_modelName = "deepseek-chat";
+        deepseekConfig->_modelName = "deepseek-v4-pro";
         deepseekConfig->_apiKey = config._deepseekAPIKey;
         deepseekConfig->_endpoint = "https://api.deepseek.com";
         deepseekConfig->_temperature = config.temperature;
@@ -185,7 +185,7 @@ namespace ai_chat_server
         }
 
         // 获取请求参数, 如果没有则使用默认值
-        std::string modelName = requestBody.get("model", "deepseek-chat").asString();
+        std::string modelName = requestBody.get("model", "deepseek-v4-pro").asString();
         // 创建会话
         std::string sessionId = _chatSDK->createSession(modelName);
         if(sessionId.empty())

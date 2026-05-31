@@ -40,7 +40,7 @@ namespace ai_chat_sdk
     // 获取模型名称
     std::string DeepSeekProvider::getModelName() const
     {
-        return "deepseek-chat";
+        return "deepseek-v4-pro";
     }
 
     // 获取模型描述
