@@ -120,6 +120,7 @@
     2. `ChatServer.cpp`。
   - 设置 C++17 和 Debug 构建类型。
   - 定义 `CPPHTTPLIB_OPENSSL_SUPPORT`，让 `cpp-httplib` 支持 HTTPS。
+  - 定义 `AI_CHAT_SERVER_SOURCE_WWW_DIR`，用于运行时直接查找源码中的前端静态资源目录。
   - 链接 `ai_chat_sdk`、`jsoncpp`、`fmt`、`spdlog`、`gflags`、`OpenSSL::SSL`、`OpenSSL::Crypto`、`sqlite3`、`pthread`。
   - 使用 `configure_file(... COPYONLY)` 将 `ChatServer.conf` 复制到构建目录。
 

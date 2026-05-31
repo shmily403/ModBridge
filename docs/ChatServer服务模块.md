@@ -13,7 +13,7 @@
 | 核心类     | `ai_chat_server::ChatServer`、`ai_chat_server::ServerConfig` |
 | 第三方依赖 | `cpp-httplib`、`jsoncpp`、`ai_chat_sdk`、`spdlog` 日志封装   |
 | 构建方式   | C++17，依赖已安装 / 可包含的 `ai_chat_sdk` 头文件与库        |
-| 静态资源   | 默认挂载 `/` 到运行目录下的 `./www`                          |
+| 静态资源   | 源码目录为 `ChatServer/www`；运行时直接挂载该目录             |
 
 当前设计中，`ChatServer` 负责把 HTTP 请求转换为 `ChatSDK` 调用，再统一转换成 JSON 响应：
 
@@ -66,7 +66,7 @@
   - 检查服务是否已经运行；
   - 检查 `_chatServer` 是否初始化成功；
   - 调用 `setHttpRoutes()` 注册 HTTP 路由；
-  - 调用 `set_mount_point("/", "./www")` 挂载静态资源目录；
+  - 查找并调用 `set_mount_point("/", staticFilesDir)` 挂载静态资源目录；
   - 先 `bind_to_port()` 绑定地址和端口，成功后再标记 `_isRunning = true`；
   - 使用独立线程调用 `listen_after_bind()`，避免阻塞主线程。
 
@@ -241,7 +241,7 @@ flowchart TD
     CheckRunning["检查 _isRunning"]
     CheckServer["检查 _chatServer 是否初始化"]
     Routes["setHttpRoutes() 注册接口路由"]
-    StaticFiles["set_mount_point() 挂载 ./www"]
+    StaticFiles["set_mount_point() 挂载静态资源目录"]
     BindPort["bind_to_port() 绑定 host 和 port"]
     MarkRunning["设置 _isRunning=true"]
     Thread["启动后台线程"]

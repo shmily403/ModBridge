@@ -42,6 +42,7 @@ find_package(OpenSSL REQUIRED)
 
 # cpp-httplib 访问 https 需在包含头文件前定义
 target_compile_definitions(AIChatServer PRIVATE CPPHTTPLIB_OPENSSL_SUPPORT)
+target_compile_definitions(AIChatServer PRIVATE AI_CHAT_SERVER_SOURCE_WWW_DIR=\"${PROJECT_SOURCE_DIR}/www\")
 
 # 设置静态库目录
 link_directories(/usr/local/lib)

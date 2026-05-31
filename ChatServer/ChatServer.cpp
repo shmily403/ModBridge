@@ -7,6 +7,18 @@
 
 namespace ai_chat_server
 {
+    namespace
+    {
+        std::string getStaticFilesDir()
+        {
+#ifdef AI_CHAT_SERVER_SOURCE_WWW_DIR
+            return AI_CHAT_SERVER_SOURCE_WWW_DIR;
+#endif
+
+            return "";
+        }
+    }
+
     ChatServer::ChatServer(const ServerConfig& config)
         : _config(config)
         , _isRunning(false)
@@ -82,7 +94,18 @@ namespace ai_chat_server
 
         // 设置静态资源路径
         // 前端页面相关的静态资源, 如html, css, js等, 放在www目录下
-        _chatServer->set_mount_point("/", "./www");
+        std::string staticFilesDir = getStaticFilesDir();
+        if(staticFilesDir.empty())
+        {
+            ERR("Static files directory not found");
+            return false;
+        }
+        if(!_chatServer->set_mount_point("/", staticFilesDir))
+        {
+            ERR("Failed to mount static files directory: {}", staticFilesDir);
+            return false;
+        }
+        INF("Static files directory mounted: {}", staticFilesDir);
 
         if(!_chatServer->bind_to_port(_config._host.c_str(), _config._port))
         {
