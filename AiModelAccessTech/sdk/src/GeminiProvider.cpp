@@ -45,7 +45,7 @@ namespace ai_chat_sdk
     // 获取模型描述
     std::string GeminiProvider::getModelDesc() const
     {
-        return "gemini-2.5-flash is a powerful AI model that can help you with your questions and tasks.";
+        return "google gemini 系列的模型，选它也是因为便宜...";
     }
 
     // 发送消息 - 全量返回

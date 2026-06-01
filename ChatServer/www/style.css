@@ -572,7 +572,15 @@ button {
 }
 
 .message-card {
-  max-width: min(760px, 80%);
+  max-width: min(980px, 92%);
+}
+
+.message-row.assistant .message-card {
+  max-width: min(1280px, 98%);
+}
+
+.message-row.user .message-card {
+  max-width: min(760px, 82%);
 }
 
 .message-bubble {
@@ -583,8 +591,8 @@ button {
   background: var(--glass-strong);
   line-height: 1.75;
   font-size: 15px;
-  word-break: break-word;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
   box-shadow: var(--shadow-sm);
 }
 
@@ -639,6 +647,73 @@ button {
   padding: 4px 16px;
   border-left: 3px solid var(--accent);
   color: var(--ink-soft);
+}
+
+.table-scroll {
+  max-width: 100%;
+  margin: 16px 0;
+  overflow-x: auto;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.64);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.message-bubble table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.message-bubble th,
+.message-bubble td {
+  padding: 11px 14px;
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  text-align: left;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.message-bubble th,
+.message-bubble td:not(:last-child) {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.message-bubble td:last-child {
+  min-width: 320px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.message-bubble th {
+  color: var(--ink);
+  background: rgba(91, 91, 240, 0.1);
+  font-weight: 800;
+}
+
+.message-bubble tr:nth-child(even) td {
+  background: rgba(26, 34, 54, 0.025);
+}
+
+.message-row.user .table-scroll {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.message-row.user .message-bubble th,
+.message-row.user .message-bubble td {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.message-row.user .message-bubble th {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .message-bubble :not(pre) > code {

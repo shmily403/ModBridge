@@ -20,7 +20,7 @@ DEFINE_string(log_level, "INFO", "Log level: TRACE, DEBUG, INFO, WARN, ERROR, CR
 DEFINE_double(temperature, 0.7, "Model temperature, valid range is [0.0, 2.0]");
 DEFINE_int32(max_tokens, 2048, "Max generated token count, must not be negative");
 DEFINE_string(ollama_model_name, "deepseek-r1:1.5b", "Ollama model name");
-DEFINE_string(ollama_model_desc, "deepseek is a large language model developed by DeepSeek company.", "Ollama model description");
+DEFINE_string(ollama_model_desc, "Ollama 本地部署的模型，特别特别笨，不信你试试", "Ollama model description");
 DEFINE_string(ollama_endpoint, "http://127.0.0.1:11434", "Ollama endpoint");
 
 namespace

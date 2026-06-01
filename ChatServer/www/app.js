@@ -30,19 +30,10 @@ const els = {
 };
 
 if (window.marked) {
+  // marked v12 不再支持 highlight 选项，语法高亮在 enhanceCodeBlocks 中通过 highlight.js 完成。
   marked.setOptions({
     breaks: true,
     gfm: true,
-    highlight(code, language) {
-      const highlighter = window.hljs;
-      if (!highlighter) {
-        return code;
-      }
-      if (language && highlighter.getLanguage(language)) {
-        return highlighter.highlight(code, { language }).value;
-      }
-      return highlighter.highlightAuto(code).value;
-    },
   });
 }
 
@@ -492,11 +483,46 @@ function appendMessage(role, content, timestamp) {
 
 function updateMessageContent(row, content) {
   const bubble = row.querySelector(".message-bubble");
-  const rawHtml = window.marked ? marked.parse(content || " ") : escapeHtml(content || " ").replace(/\n/g, "<br>");
+  const rawHtml = window.marked
+    ? marked.parse(normalizeCjkEmphasis(content || " "))
+    : escapeHtml(content || " ").replace(/\n/g, "<br>");
   const safeHtml = window.DOMPurify ? DOMPurify.sanitize(rawHtml) : rawHtml;
   bubble.innerHTML = safeHtml;
+  enhanceTables(bubble);
   enhanceCodeBlocks(bubble);
   scrollMessagesToBottom();
+}
+
+// CommonMark 的强调分隔规则在 ** 紧贴中文全角标点时可能识别失败。
+// 在非代码片段中先把加粗语法转换成 HTML，确保中文、英文和全角标点混排时稳定加粗。
+function normalizeCjkEmphasis(text) {
+  const segments = text.split(/(```[\s\S]*?(?:```|$)|`[^`\n]*(?:`|$))/g);
+  return segments
+    .map((segment, index) => {
+      if (index % 2 === 1) {
+        return segment;
+      }
+      return normalizeStrongDelimiters(segment);
+    })
+    .join("");
+}
+
+function normalizeStrongDelimiters(text) {
+  return text
+    .replace(/(^|[^\w*])\*\*(?=\S)([^\s*](?:[\s\S]*?[^\s*])?)\*\*(?=$|[^\w*])/g, "$1<strong>$2</strong>")
+    .replace(/(^|[^\w_])__(?=\S)([^\s_](?:[\s\S]*?[^\s_])?)__(?=$|[^\w_])/g, "$1<strong>$2</strong>");
+}
+
+function enhanceTables(scope) {
+  scope.querySelectorAll("table").forEach((table) => {
+    if (table.parentElement?.classList.contains("table-scroll")) {
+      return;
+    }
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-scroll";
+    table.parentNode.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+  });
 }
 
 function enhanceCodeBlocks(scope) {
@@ -513,18 +539,94 @@ function enhanceCodeBlocks(scope) {
     button.className = "copy-code-button";
     button.textContent = "复制";
     button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(code.innerText);
-        button.textContent = "已复制";
-        setTimeout(() => {
-          button.textContent = "复制";
-        }, 1400);
-      } catch {
-        showToast("复制失败，请手动复制");
-      }
+      const text = code.textContent.replace(/\u200b/g, "");
+      const ok = await copyTextToClipboard(text).catch(() => false);
+      handleCopyResult(ok, button);
     });
     pre.appendChild(button);
   });
+}
+
+// navigator.clipboard 仅在安全上下文(HTTPS/localhost)可用，
+// HTTP/IP 访问时使用 textarea + execCommand 兜底。
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // 安全上下文下仍失败时，继续走同步兜底方案
+    }
+  }
+
+  return copyTextWithExecCommand(text);
+}
+
+function copyTextWithExecCommand(text) {
+  const activeElement = document.activeElement;
+  const selection = document.getSelection();
+  const savedRanges = [];
+  const textarea = document.createElement("textarea");
+
+  try {
+    if (selection) {
+      for (let index = 0; index < selection.rangeCount; index += 1) {
+        savedRanges.push(selection.getRangeAt(index).cloneRange());
+      }
+    }
+
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.setAttribute("aria-hidden", "true");
+    textarea.style.position = "fixed";
+    textarea.style.top = "50%";
+    textarea.style.left = "50%";
+    textarea.style.width = "2px";
+    textarea.style.height = "2px";
+    textarea.style.padding = "0";
+    textarea.style.border = "0";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+    textarea.style.zIndex = "-1";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    if (textarea.parentNode) {
+      textarea.parentNode.removeChild(textarea);
+    }
+    if (activeElement && typeof activeElement.focus === "function") {
+      try {
+        activeElement.focus({ preventScroll: true });
+      } catch {
+        activeElement.focus();
+      }
+    }
+    if (selection) {
+      try {
+        selection.removeAllRanges();
+        savedRanges.forEach((range) => selection.addRange(range));
+      } catch {
+        selection.removeAllRanges();
+      }
+    }
+  }
+}
+
+function handleCopyResult(ok, button) {
+  if (ok) {
+    button.textContent = "已复制";
+    setTimeout(() => {
+      button.textContent = "复制";
+    }, 1400);
+    return;
+  }
+  showToast("复制失败，请手动复制");
 }
 
 function updateLocalSessionAfterUserMessage(content) {

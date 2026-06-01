@@ -45,7 +45,7 @@ namespace ai_chat_sdk
     // 获取模型描述
     std::string ChatGPTProvider::getModelDesc() const
     {
-        return "gpt-4o-mini is a powerful AI model that can help you with your questions and tasks.";
+        return "gpt 系列的模型，理论上可以注册 gpt-5.5，但是太贵了，我的 apikey 只有 5 刀...";
     }
 
     // 发送消息 - 全量返回

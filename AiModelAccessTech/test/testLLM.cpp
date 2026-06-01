@@ -262,7 +262,7 @@ TEST(ChatSDKTest, sendMessage)
     auto ollamaConfig = std::make_shared<ai_chat_sdk::OllamaConfig>();
     ASSERT_TRUE(ollamaConfig != nullptr);
     ollamaConfig->_modelName = "deepseek-r1:1.5b";
-    ollamaConfig->_modelDesc = "deepseek is a large language model developed by DeepSeek company.";
+    ollamaConfig->_modelDesc = "Ollama 本地部署的模型，特别特别笨，不信你试试";
     ollamaConfig->_endpoint = "http://127.0.0.1:11434";
     ollamaConfig->_temperature = 0.7;
     ollamaConfig->_max_tokens = 2048;

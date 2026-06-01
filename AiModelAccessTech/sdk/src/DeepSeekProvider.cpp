@@ -46,7 +46,7 @@ namespace ai_chat_sdk
     // 获取模型描述
     std::string DeepSeekProvider::getModelDesc() const
     {  
-        return "DeepSeek Chat is a powerful AI chatbot that can help you with your questions and tasks.";
+        return "DeepSeek-V4 拥有百万字超长上下文，在 Agent 能力、世界知识和推理性能上均实现国内与开源领域的领先";
     }
 
     // 发送消息 - 全量返回
